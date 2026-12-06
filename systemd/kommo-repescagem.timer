@@ -1,0 +1,14 @@
+[Unit]
+Description=Kommo MCP - repescagem de hora em hora, seg-sáb, 08h-17h (exemplo)
+
+[Timer]
+# Fuso explícito: funciona mesmo se o relógio da VPS estiver em outro fuso.
+# Tem que bater com repescagem.hora_inicio / hora_fim / dias_semana do config.json.
+OnCalendar=Mon..Sat *-*-* 08..17:00:00 America/Sao_Paulo
+# Não recupera execuções perdidas (VPS desligada): a cota da próxima hora já compensa.
+Persistent=false
+AccuracySec=1s
+Unit=kommo-repescagem.service
+
+[Install]
+WantedBy=timers.target

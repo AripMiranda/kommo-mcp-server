@@ -1,0 +1,20 @@
+{
+  "repescagem": {
+    "pipeline_id": 1234567,
+    "etapas": {
+      "repescagem": 1111111,
+      "repescagem_enviada": 2222222
+    },
+    "por_dia": 50,
+    "hora_inicio": 8,
+    "hora_fim": 17,
+    "dias_semana": [1, 2, 3, 4, 5, 6],
+    "tag_sem_telefone": "repescagem-sem-telefone",
+    "pausa_entre_leads_seg": 30
+  },
+  "concluir_respondidas": {
+    "textos_tarefa": ["Responder o Lead", "Responder Lead"],
+    "vencida_ha_minutos": 60,
+    "texto_resultado": "Concluída automaticamente: atendente respondeu no chat ({quando})"
+  }
+}

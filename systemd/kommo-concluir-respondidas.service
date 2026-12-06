@@ -1,0 +1,30 @@
+[Unit]
+Description=Kommo MCP - conclui tarefas já respondidas no chat (uma execução)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=kommo-mcp
+Group=kommo-mcp
+WorkingDirectory=/var/www/kommo-mcp
+# Lê o .env (TAREFAS_AUTO_ATIVA, TAREFAS_AUTO_DRY_RUN) e o config.json a cada execução.
+ExecStart=/usr/bin/node dist/jobs/concluir-respondidas.js
+Environment=NODE_ENV=production
+TimeoutStartSec=1h
+
+# Mesmo endurecimento do servidor: só escreve em logs/
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/www/kommo-mcp/logs
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=kommo-concluir-respondidas

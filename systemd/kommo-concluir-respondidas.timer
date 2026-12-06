@@ -1,0 +1,13 @@
+[Unit]
+Description=Kommo MCP - conclui tarefas respondidas, todo dia às 23:00 (exemplo)
+
+[Timer]
+# Fuso explícito: funciona mesmo se o relógio da VPS estiver em outro fuso.
+OnCalendar=*-*-* 23:00:00 America/Sao_Paulo
+# Se a VPS estiver desligada às 23:00, roda quando voltar (é uma execução só, sem risco de rajada).
+Persistent=true
+AccuracySec=1s
+Unit=kommo-concluir-respondidas.service
+
+[Install]
+WantedBy=timers.target

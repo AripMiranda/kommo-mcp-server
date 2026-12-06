@@ -1,0 +1,31 @@
+[Unit]
+Description=Kommo MCP - gotejamento de repescagem (uma execução)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=kommo-mcp
+Group=kommo-mcp
+WorkingDirectory=/var/www/kommo-mcp
+# Lê o .env (REPESCAGEM_ATIVA, REPESCAGEM_DRY_RUN) e o config.json a cada execução.
+ExecStart=/usr/bin/node dist/jobs/repescagem.js
+Environment=NODE_ENV=production
+# Uma execução normal leva poucos minutos (pausa de 30 s entre leads). Passou disso, algo travou.
+TimeoutStartSec=30min
+
+# Mesmo endurecimento do servidor: só escreve em logs/
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/www/kommo-mcp/logs
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=kommo-repescagem

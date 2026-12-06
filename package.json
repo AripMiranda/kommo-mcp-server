@@ -1,0 +1,35 @@
+{
+  "name": "kommo-mcp",
+  "version": "1.0.0",
+  "description": "Servidor MCP remoto (Streamable HTTP) que conecta o Claude ao Kommo CRM",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "gen-secret": "node scripts/gen-secret.mjs",
+    "test:kommo": "tsx scripts/test-kommo.ts",
+    "test:mcp": "tsx scripts/test-mcp.ts",
+    "repescagem": "node dist/jobs/repescagem.js",
+    "concluir-respondidas": "node dist/jobs/concluir-respondidas.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "dotenv": "^17.4.2",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^20.19.43",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3"
+  },
+  "license": "MIT"
+}

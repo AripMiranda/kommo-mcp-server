@@ -1,0 +1,38 @@
+[Unit]
+Description=Kommo MCP - servidor MCP remoto para o Claude
+After=network-online.target
+Wants=network-online.target
+# Nunca desistir de reiniciar (sem limite de tentativas)
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=kommo-mcp
+Group=kommo-mcp
+WorkingDirectory=/var/www/kommo-mcp
+# O .env é lido pelo próprio app (dotenv) a partir do WorkingDirectory.
+ExecStart=/usr/bin/node dist/index.js
+Environment=NODE_ENV=production
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+# Endurecimento: o processo só consegue escrever em logs/
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/www/kommo-mcp/logs
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=kommo-mcp
+
+[Install]
+WantedBy=multi-user.target
